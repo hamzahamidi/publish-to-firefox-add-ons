@@ -27,7 +27,7 @@ All requests go to `https://addons.mozilla.org`. `{addon-id}` is percent-encoded
 
 The action never calls `PUT /api/v5/addons/addon/{guid}/`, `POST /api/v5/addons/addon/`, any `DELETE`, the rollback endpoint or the frozen v4 signing API.
 
-The host is fixed in the code. There is no input to change it, redirects are refused rather than followed, and the test setting described under [Development](../README.md#development) accepts only loopback addresses. `addon-id` is checked against the Gecko ID formats before it enters a URL, and the upload `uuid` and version id AMO returns are validated before use. Reads retry twice, 5 seconds apart, after a network error, HTTP 500, 502, 503 or 504, or an answer that is not JSON. Writes are never retried blindly: after an unclear answer the action reads AMO's state first. Each request has a timeout: 60 seconds for a read, 120 seconds for a JSON write, 10 minutes for a request that carries a file and for the download.
+The host is fixed in the code. There is no input to change it, redirects are refused rather than followed, and the test setting described under [Development](../CONTRIBUTING.md#development) accepts only loopback addresses. `addon-id` is checked against the Gecko ID formats before it enters a URL, and the upload `uuid` and version id AMO returns are validated before use. Reads retry twice, 5 seconds apart, after a network error, HTTP 500, 502, 503 or 504, or an answer that is not JSON. Writes are never retried blindly: after an unclear answer the action reads AMO's state first. Each request has a timeout: 60 seconds for a read, 120 seconds for a JSON write, 10 minutes for a request that carries a file and for the download.
 
 ## Tokens
 
