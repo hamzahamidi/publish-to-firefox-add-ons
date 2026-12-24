@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- The README is about 400 words long and starts with the [documentation website](https://hamidihamza.com/extension-publishing/firefox/). The guides are in `docs/`, development notes in `CONTRIBUTING.md`, and older README links still work.
+- The action works the same as 1.1.0. Only the version in its User-Agent header changes.
+
 ## 1.1.0
 
 - Adds the `compatibility` input: AMO's applications and versions for the version, as an array or an object of `min` and `max`. It goes in the create request, or in the PATCH that follows a multipart create with source, and a re-run changes a version whose compatibility differs.
