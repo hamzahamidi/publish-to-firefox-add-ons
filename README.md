@@ -1,22 +1,31 @@
 # Publish to Firefox Add-ons
 
-Publish new versions of a Firefox add-on to addons.mozilla.org (AMO) from GitHub Actions, listed or unlisted.
+Publish new versions of an existing Firefox add-on to addons.mozilla.org (AMO) from GitHub Actions, listed or unlisted.
 
 ### [Documentation website](https://hamidihamza.com/extension-publishing/firefox/)
-
-Start here: [create the API credentials](https://hamidihamza.com/extension-publishing/firefox/credential/), then [copy the release workflow](https://hamidihamza.com/extension-publishing/firefox/publish/#listed).
 
 [![CI](https://github.com/hamzahamidi/publish-to-firefox-add-ons/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hamzahamidi/publish-to-firefox-add-ons/actions/workflows/ci.yml)
 [![GitHub Marketplace](https://img.shields.io/github/v/release/hamzahamidi/publish-to-firefox-add-ons?label=Marketplace&logo=github)](https://github.com/marketplace/actions/publish-to-firefox-add-ons)
 [![license](https://img.shields.io/github/license/hamzahamidi/publish-to-firefox-add-ons)](LICENSE)
 
-- **Reads AMO first.** A re-run never submits the same version twice.
-- **Checks before it uploads.** The add-on ID must match the package, and no ZIP may contain your API credentials.
-- **No runtime dependencies.** Source code, release notes and signed XPI downloads are built in.
+- **Safe to run again.** It reads AMO first and does not upload a version that already exists.
+- **Checks the package first.** The add-on ID must match `manifest.json`, and no ZIP may contain the API key or secret.
+- **More than uploads.** It can also send release notes and a source ZIP, and download the signed XPI.
+
+Publishing to Chrome or Edge too? See [which action to use](#related-actions).
 
 ## Quick start
 
-The add-on must already exist on AMO. [Create the API key and secret and store them](https://hamidihamza.com/extension-publishing/firefox/credential/) in a `firefox-add-ons` environment, then add this job to a workflow that runs when you push a release tag:
+1. **Check the add-on.** It must already exist on AMO, and `manifest.json` must hold its Gecko ID. See the [requirements](https://hamidihamza.com/extension-publishing/firefox/publish/#before-you-start).
+2. **Create the API key and secret.** Store them in a `firefox-add-ons` environment, as the [credentials guide](https://hamidihamza.com/extension-publishing/firefox/credential/) shows.
+3. **Add the workflow.** Copy the [listed workflow](https://hamidihamza.com/extension-publishing/firefox/publish/#listed) to `.github/workflows/publish.yml`. Add your build commands and replace `addon-id` with your Gecko ID. To distribute the signed file yourself, change the Firefox job as in the [unlisted guide](https://hamidihamza.com/extension-publishing/firefox/unlisted/).
+4. **Release.** Raise `version` in `manifest.json`, commit, and push a tag such as `v1.2.3`. Approve the job if GitHub asks.
+
+To test first, add `dry-run: true` to the Firefox step. For an unlisted version, also leave out the steps that use the signed file. A [dry run](https://hamidihamza.com/extension-publishing/firefox/publish/#trying-it-first) checks the package, the credentials and your access to the add-on, and uploads nothing.
+
+If your code is bundled or minified, Mozilla asks for the source too. See [source code and notes](https://hamidihamza.com/extension-publishing/firefox/source-and-notes/).
+
+The publish job in that workflow:
 
 ```yaml
 firefox:
@@ -39,8 +48,6 @@ firefox:
         zip: extension.zip
         channel: listed
 ```
-
-The ZIP comes from a separate `build` job: copy the [full workflow](https://hamidihamza.com/extension-publishing/firefox/publish/#listed). For a first run that uploads nothing, add `dry-run: true` to the last step.
 
 ## Inputs
 
@@ -104,7 +111,8 @@ The same pages are in this repository under [docs/](docs/README.md).
 
 ## Related actions
 
-Publish to [Chrome](https://github.com/hamzahamidi/publish-to-chrome-web-store), [Edge](https://github.com/hamzahamidi/publish-to-edge-add-ons) or [all three stores in one step](https://github.com/hamzahamidi/publish-to-extension-stores).
+- **One job per store:** use this action with the [Chrome](https://github.com/hamzahamidi/publish-to-chrome-web-store) and [Edge](https://github.com/hamzahamidi/publish-to-edge-add-ons) actions. Each job holds only its own store's credentials, and you can retry one store alone.
+- **One step for two or three stores:** use [Publish to Extension Stores](https://github.com/hamzahamidi/publish-to-extension-stores). The workflow is shorter, but one job holds every credential.
 
 ## Development
 
