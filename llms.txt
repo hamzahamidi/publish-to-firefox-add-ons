@@ -31,7 +31,7 @@ Minimal usage after the one-time setup in docs/credential.md:
 
 ## Docs
 
-- [README](https://github.com/hamzahamidi/publish-to-firefox-add-ons/blob/main/README.md): quick start, inputs, outputs and a summary of every topic
+- [README](https://github.com/hamzahamidi/publish-to-firefox-add-ons/blob/main/README.md): quick start, inputs and outputs
 - [Publish to Firefox Add-ons](https://github.com/hamzahamidi/publish-to-firefox-add-ons/blob/main/docs/publish.md): What the add-on needs first, the full listed workflow, a dry run and following a version through review.
 - [The AMO credential](https://github.com/hamzahamidi/publish-to-firefox-add-ons/blob/main/docs/credential.md): What an AMO key can reach, how to contain it in a publishing account and an environment, and how to rotate it.
 - [Unlisted versions and the signed file](https://github.com/hamzahamidi/publish-to-firefox-add-ons/blob/main/docs/unlisted.md): Submit a version for signing, wait for it, verify the signed XPI and attach it to a release.
